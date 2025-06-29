@@ -6,6 +6,7 @@ import { ThrottlerModule } from "@nestjs/throttler";
 import { ServeStaticModule } from "@nestjs/serve-static";
 import configuration from "./config/configuration";
 import { DatabaseModule } from "./database/database.module";
+import { AuthModule } from "./auth/auth.module";
 import { KioskGuard } from "./common/guards/kiosk.guard";
 import { HealthModule } from "./health/health.module";
 
@@ -29,6 +30,7 @@ import { HealthModule } from "./health/health.module";
       },
     ]),
     DatabaseModule,
+    AuthModule,
     HealthModule,
   ],
   providers: [
