@@ -8,6 +8,7 @@ import configuration from "./config/configuration";
 import { DatabaseModule } from "./database/database.module";
 import { AuthModule } from "./auth/auth.module";
 import { UsersModule } from "./users/users.module";
+import { PersonnelModule } from "./personnel/personnel.module";
 import { StationsModule } from "./stations/stations.module";
 import { KioskGuard } from "./common/guards/kiosk.guard";
 import { HealthModule } from "./health/health.module";
@@ -34,6 +35,7 @@ import { HealthModule } from "./health/health.module";
     DatabaseModule,
     AuthModule,
     UsersModule,
+    PersonnelModule,
     StationsModule,
     HealthModule,
   ],
