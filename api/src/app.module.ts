@@ -12,6 +12,7 @@ import { PersonnelModule } from "./personnel/personnel.module";
 import { StationsModule } from "./stations/stations.module";
 import { KioskGuard } from "./common/guards/kiosk.guard";
 import { HealthModule } from "./health/health.module";
+import { ScheduleModule } from "./schedule/schedule.module";
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { HealthModule } from "./health/health.module";
     PersonnelModule,
     StationsModule,
     HealthModule,
+    ScheduleModule,
   ],
   providers: [
     // KioskGuard runs globally after JWT auth resolves the user.
