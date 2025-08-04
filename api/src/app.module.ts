@@ -11,6 +11,7 @@ import { UsersModule } from "./users/users.module";
 import { PersonnelModule } from "./personnel/personnel.module";
 import { StationsModule } from "./stations/stations.module";
 import { AttendanceModule } from "./attendance/attendance.module";
+import { DashboardModule } from "./dashboard/dashboard.module";
 import { PendingModule } from "./pending/pending.module";
 import { KioskGuard } from "./common/guards/kiosk.guard";
 import { HealthModule } from "./health/health.module";
@@ -41,6 +42,7 @@ import { ScheduleModule } from "./schedule/schedule.module";
     PersonnelModule,
     StationsModule,
     AttendanceModule,
+    DashboardModule,
     PendingModule,
     HealthModule,
     ScheduleModule,
