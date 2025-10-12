@@ -1,0 +1,69 @@
+version: "3.8"
+
+services:
+  # Face Recognition Service (Python FastAPI)
+  face-service:
+    build:
+      context: ./face-service
+      dockerfile: Dockerfile
+    container_name: bfp-face-service
+    restart: unless-stopped
+    environment:
+      DB_PATH: /app/data/attendance.db
+      HOST: 0.0.0.0
+      PORT: 5002
+      INSIGHTFACE_MODEL_NAME: ${INSIGHTFACE_MODEL_NAME:-buffalo_l}
+      MIN_FACE_DET_SCORE: ${MIN_FACE_DET_SCORE:-0.5}
+      ANTISPOOF_ENABLED: ${ANTISPOOF_ENABLED:-true}
+      ANTISPOOF_MODEL_PATH: ${ANTISPOOF_MODEL_PATH:-models/minifasnet_v2.onnx}
+      ANTISPOOF_MODEL_URL: ${ANTISPOOF_MODEL_URL:-}
+      ANTISPOOF_THRESHOLD: ${ANTISPOOF_THRESHOLD:-0.5}
+      ANTISPOOF_REAL_CLASS_INDEX: ${ANTISPOOF_REAL_CLASS_INDEX:-0}
+    ports:
+      - "5002:5002"
+    volumes:
+      - ./face-service/models:/app/models
+      - sqlite_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5002/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - bfp-network
+
+  # NestJS API
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: bfp-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DB_PATH: /app/data/attendance.db
+      JWT_SECRET: ${JWT_SECRET:-prod-jwt-secret-change-in-production}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1h}
+      FACE_SERVICE_URL: http://face-service:5002
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
+    ports:
+      - "3001:3001"
+    volumes:
+      - uploads_data:/app/uploads
+      - sqlite_data:/app/data
+    depends_on:
+      face-service:
+        condition: service_healthy
+    networks:
+      - bfp-network
+
+volumes:
+  sqlite_data:
+  uploads_data:
+
+networks:
+  bfp-network:
+    driver: bridge
